@@ -198,6 +198,14 @@ allow mtk_hal_camera proc_thermal:dir search;
 allow mtk_hal_camera thermal_manager_data_file:file create_file_perms;
 allow mtk_hal_camera thermal_manager_data_file:dir { rw_dir_perms setattr };
 
+# B55 (B54 AVC 6×dir search): ThermalMonitorThreadProcessing читает
+# /sys/class/thermal/thermal_message/board_sensor_temp (libmtkcam_device3_hal.so);
+# путь уходит в sysfs_therm через genfscon "/devices/virtual/thermal". В стоке 305
+# правило было (dir search + file rw); в нашем форке его нет. Камере нужен только
+# поиск в каталоге и чтение узла, запись в thermal не даём.
+allow mtk_hal_camera sysfs_therm:dir search;
+allow mtk_hal_camera sysfs_therm:file r_file_perms;
+
 ## Purpose : cts search strange app
 allow mtk_hal_camera untrusted_app:dir search;
 
