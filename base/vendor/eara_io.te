@@ -23,6 +23,7 @@ hal_client_domain(eara_io, hal_power)
 allowxperm eara_io proc_earaio:file ioctl {
     PERFMGR_EARA_GETINDEX
     PERFMGR_EARA_COLLECT
+    EARA_IO_SET_PARAM
 };
 allowxperm eara_io proc_perfmgr:file ioctl {
     PERFMGR_EARA_GETINDEX

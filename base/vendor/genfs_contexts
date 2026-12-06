@@ -6,7 +6,7 @@
 # proc files
 #
 genfscon proc /blocktag/blockio              u:object_r:procfs_blockio:s0
-genfscon proc /blocktag/eara_io              u:object_r:proc_earaio:s0
+genfscon proc /blocktag/earaio               u:object_r:proc_earaio:s0
 genfscon proc /driver/thermal                u:object_r:proc_thermal:s0
 genfscon proc /thermlmt                      u:object_r:proc_thermal:s0
 genfscon proc /fps_tm                        u:object_r:proc_thermal:s0
