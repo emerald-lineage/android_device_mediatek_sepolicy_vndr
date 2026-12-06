@@ -230,3 +230,8 @@ get_prop(hal_audio_default, vendor_mtk_audio_prop)
 set_prop(hal_audio_default, vendor_mtk_audio_prop)
 
 allow hal_audio_default sysfs_headset:file r_file_perms;
+
+# B67: /dev/socket/audio_hw_socket размечен audio_socket (сток 305 vendor_file_contexts:1491).
+# В стоке право на сокет есть у домена его HAL (mtk_hal_audio); у нас MTK-аудио-HAL размечен
+# hal_audio_default (base/vendor/file_contexts:871-873), поэтому правило — на него. Только connect.
+allow hal_audio_default audio_socket:sock_file write;

@@ -61,6 +61,9 @@ allow thermal_core sysfs_thermal_sram:dir search;
 
 #for fps cool interface
 set_prop(thermal_core, vendor_mtk_frs_prop)
+# B67: сток 305 даёт thermal_core доступ к frs_socket; берём только connect (write),
+# create/add_name на каталоге в AVC не нужны.
+allow thermal_core frs_socket:sock_file write;
 allow thermal_core self:netlink_socket { read write bind create };
 
 

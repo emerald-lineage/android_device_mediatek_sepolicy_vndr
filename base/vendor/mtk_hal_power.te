@@ -331,6 +331,9 @@ allow mtk_hal_power cpu_dma_latency_device:chr_file rw_file_perms;
 # change policy via socket to thermal core
 allow mtk_hal_power thermal_socket:sock_file write;
 allow mtk_hal_power thermal_core:unix_stream_socket connectto;
+# B67: сток 305 даёт mtk_hal_power write на frs_socket (FPS/frs); у нас сокет
+# размечен frs_socket (file_contexts), право нужно на connect.
+allow mtk_hal_power frs_socket:sock_file write;
 
 # Date : 2021/03/15
 # Purpose: add powerhal to control eara property

@@ -165,6 +165,9 @@ type mtgpio_device, dev_type;
 type mtk_kpd_device, dev_type;
 type network_device, dev_type;
 type nvram_device, dev_type;
+# B67: gsort — раздел, который MI_RIC читает/пишет по /dev/block/by-name/gsort
+# (сток 305 vendor_file_contexts:1473 → gsort_block_device, тип из стокового CIL: только dev_type).
+type gsort_block_device, dev_type;
 type pmt_device, dev_type;
 type preloader_device, dev_type;
 type pro_info_device, dev_type;

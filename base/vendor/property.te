@@ -264,6 +264,10 @@ vendor_restricted_prop(vendor_mtk_ufs_prop)
 # Properties with no restriction
 vendor_public_prop(vendor_mtk_sec_video_path_support_prop)
 vendor_public_prop(vendor_mtk_svp_on_mtee_support_prop)
+# B67: ro.vendor.oem.* (sno/psno/imei/imei1/imei2/boot.hwc/boot.hwversion) — сток 305
+# vendor_property_contexts:565-571 и тип vendor_initprop_bin_prop из стокового CIL
+# (property_type, vendor_property_type, vendor_public_property_type — ровно набор vendor_public_prop).
+vendor_public_prop(vendor_initprop_bin_prop)
 
 # Properties with can be read by all domains
 typeattribute vendor_mtk_aal_ro_prop                 mtk_core_property_type;
