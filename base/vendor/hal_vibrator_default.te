@@ -11,5 +11,7 @@ allow hal_vibrator_default sysfs_vibrator:file rw_file_perms;
 allow hal_vibrator_default input_device:dir r_dir_perms;
 allow hal_vibrator_default input_device:chr_file rw_file_perms;
 
-# B65: регистрация vibratorfeature (AVC 1×add default_android_service)
-add_service(hal_vibrator_default, hal_vibrator_service)
+# B65: регистрацию vibratorfeature делает merged_hal_service (hal_attribute_service(hal_vibrator,
+# hal_vibrator_service) уже даёт add обязательному домену). Наш add_service давал neverallow
+# «allow merged_hal_service hal_vibrator_service add» — строка убрана, метка остаётся в
+# service_contexts (именно её не хватало: HAL регистрировался как default_android_service).
