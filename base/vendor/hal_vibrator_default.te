@@ -10,3 +10,6 @@ allow hal_vibrator_default sysfs_vibrator:file rw_file_perms;
 # vibrator input rw access
 allow hal_vibrator_default input_device:dir r_dir_perms;
 allow hal_vibrator_default input_device:chr_file rw_file_perms;
+
+# B65: регистрация vibratorfeature (AVC 1×add default_android_service)
+add_service(hal_vibrator_default, hal_vibrator_service)

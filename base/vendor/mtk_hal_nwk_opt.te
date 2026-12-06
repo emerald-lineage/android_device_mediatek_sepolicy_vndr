@@ -19,3 +19,6 @@ allow mtk_hal_nwk_opt input_device:chr_file rw_file_perms;
 allow mtk_hal_nwk_opt tx_device:chr_file rw_file_perms;
 
 set_prop(mtk_hal_nwk_opt, vendor_mtk_nwk_opt_prop)
+
+# B65: AIDL-регистрация (AVC 1×add default_android_service)
+add_service(mtk_hal_nwk_opt, mtk_hal_nwk_opt_service)

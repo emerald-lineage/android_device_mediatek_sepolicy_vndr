@@ -13,3 +13,7 @@ type mtk_hal_lbs_service, protected_service, hal_service_type, service_manager_t
 type mtk_hal_gpuserv_service, protected_service, hal_service_type, service_manager_type;
 type hal_tee_service, protected_service, hal_service_type, service_manager_type;
 type mtk_hal_mms_service, hal_service_type, mtk_safe_service_manager_type, service_manager_type;
+
+# B65: AIDL-сервис nwk_opt (сток 305 vendor_service_contexts:96) — до этого HAL
+# регистрировался как default_android_service и получал отказ add под Enforcing.
+type mtk_hal_nwk_opt_service, protected_service, hal_service_type, service_manager_type;
