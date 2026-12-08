@@ -4,3 +4,11 @@
 
 typealias hal_wifi_supplicant_default alias wpa;
 
+# B78: стоковый MTK wpa_supplicant стартует из init от root и сам сбрасывает привилегии на
+# user wifi (в rc так и написано: "we will start as root and wpa_supplicant will switch to
+# user wifi"), для чего нужны CAP_SETUID/CAP_SETGID. В собранной политике стока 305 это
+#   allow hal_wifi_supplicant_default self (capability (setgid setuid net_admin net_raw));
+# net_admin/net_raw платформа уже даёт через hal_wifi_supplicant_server, здесь — только
+# недостающие setuid/setgid (AVC B77: capability=6/7, scontext/tcontext self, permissive=0).
+allow hal_wifi_supplicant_default self:capability { setuid setgid };
+
