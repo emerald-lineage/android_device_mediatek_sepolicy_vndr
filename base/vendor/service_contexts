@@ -1,6 +1,9 @@
 # NFC
 vendor.nxp.nxpnfc_aidl.INxpNfc/default u:object_r:hal_nfc_service:s0
-vendor.tms.tmsnfc_aidl.ITmsNfc/default u:object_r:hal_nfc_service:s0
+# B99 (11.12): vendor.tms.tmsnfc_aidl.ITmsNfc/default убран отсюда — на emerald он размечен
+# по стоку 305 в device/xiaomi/emerald/sepolicy/vendor/service_contexts как tmsnfc_aidl_service
+# (тип и allow-правила — nfc.te). Две записи на одно имя в vendor_service_contexts давали
+# «1 names with different contexts» в check_clean1, и сервис не нашёлся бы в runtime.
 
 # Neural Networks
 android.hardware.neuralnetworks.IDevice/mtk-gpu_shim    u:object_r:hal_neuralnetworks_service:s0
